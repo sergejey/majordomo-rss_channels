@@ -20,7 +20,7 @@ include_once(DIR_MODULES . 'rss_channels/rss_channels.class.php');
 
 $rss_ch = new rss_channels();
 
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . " " . $rss_ch->t('RSS_LOG_CYCLE_START', 'running') . " " . basename(__FILE__) . PHP_EOL;
 
 $checked_time = 0;
 
@@ -53,4 +53,4 @@ while (1)
    sleep(1);
 }
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($rss_ch->t('RSS_LOG_CYCLE_CLOSED', 'Unexpected close of cycle: %s'), basename(__FILE__)));
